@@ -1,0 +1,655 @@
+@custom-variant dark (&:is(.dark *));
+
+/* Rolagem suave */
+html {
+  scroll-behavior: smooth;
+}
+
+:root {
+  --font-size: 16px;
+  --background: #ffffff;
+  --foreground: oklch(0.145 0 0);
+  --card: #ffffff;
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: #030213;
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.95 0.0058 264.53);
+  --secondary-foreground: #030213;
+  --muted: #ececf0;
+  --muted-foreground: #717182;
+  --accent: #e9ebef;
+  --accent-foreground: #030213;
+  --destructive: #d4183d;
+  --destructive-foreground: #ffffff;
+  --border: rgba(0, 0, 0, 0.1);
+  --input: transparent;
+  --input-background: #f3f3f5;
+  --switch-background: #cbced4;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: #030213;
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.145 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.145 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.985 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(0.269 0 0);
+  --input: oklch(0.269 0 0);
+  --ring: oklch(0.439 0 0);
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
+}
+
+/* ============================================
+   TEMAS DE ACESSIBILIDADE
+   ============================================ */
+
+/* MODO ALTO CONTRASTE - Ativado via [data-theme="alto-contraste"] */
+[data-theme="alto-contraste"] {
+  --background: #000000;
+  --foreground: #ffffff;
+  --card: #000000;
+  --card-foreground: #ffffff;
+  --popover: #000000;
+  --popover-foreground: #ffffff;
+  --primary: #ffffff;
+  --primary-foreground: #000000;
+  --secondary: #ffff00;
+  --secondary-foreground: #000000;
+  --muted: #1a1a1a;
+  --muted-foreground: #ffffff;
+  --accent: #ffff00;
+  --accent-foreground: #000000;
+  --destructive: #ff0000;
+  --destructive-foreground: #ffffff;
+  --border: #ffffff;
+  --input: #000000;
+  --input-background: #000000;
+  --switch-background: #ffffff;
+  --ring: #ffff00;
+}
+
+/* Background e cores base para alto contraste */
+[data-theme="alto-contraste"] body {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+[data-theme="alto-contraste"] section {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+/* Garantir que todos os textos sejam brancos */
+[data-theme="alto-contraste"] h1,
+[data-theme="alto-contraste"] h2,
+[data-theme="alto-contraste"] h3,
+[data-theme="alto-contraste"] h4,
+[data-theme="alto-contraste"] h5,
+[data-theme="alto-contraste"] h6,
+[data-theme="alto-contraste"] p,
+[data-theme="alto-contraste"] span,
+[data-theme="alto-contraste"] div,
+[data-theme="alto-contraste"] label,
+[data-theme="alto-contraste"] li {
+  color: #ffffff !important;
+}
+
+/* Aplicar alto contraste em todos os elementos */
+[data-theme="alto-contraste"] * {
+  border-color: #ffffff !important;
+}
+
+/* Cards e containers */
+[data-theme="alto-contraste"] .bg-white,
+[data-theme="alto-contraste"] .bg-gray-50,
+[data-theme="alto-contraste"] .bg-gray-100,
+[data-theme="alto-contraste"] .bg-gray-200 {
+  background-color: #000000 !important;
+}
+
+/* Links e botões com sublinhado amarelo para destaque */
+[data-theme="alto-contraste"] a:not([role="button"]),
+[data-theme="alto-contraste"] button {
+  color: #ffffff !important;
+  text-decoration: underline !important;
+  text-decoration-color: #ffff00 !important;
+  text-underline-offset: 3px !important;
+}
+
+/* Botões com fundo */
+[data-theme="alto-contraste"] button,
+[data-theme="alto-contraste"] a[class*="bg-"] {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+}
+
+[data-theme="alto-contraste"] button:hover,
+[data-theme="alto-contraste"] a[class*="bg-"]:hover {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+/* Imagens com contraste aumentado */
+[data-theme="alto-contraste"] img {
+  filter: contrast(1.3) brightness(1.15);
+  border: 2px solid #ffffff !important;
+}
+
+/* Logo da hero em alto contraste - destaque com sombreado */
+[data-theme="alto-contraste"] #home img[alt*="Time Clean"] {
+  opacity: 1 !important;
+  filter: drop-shadow(0 4px 12px rgba(12, 60, 92, 0.6)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4)) contrast(1.3) brightness(1.15) !important;
+  border: 2px solid #ffffff !important;
+}
+
+/* Background da hero em alto contraste - mais desfocado */
+[data-theme="alto-contraste"] #home .blur-\[8px\] {
+  filter: blur(8px);
+}
+
+/* Overlay da hero em alto contraste */
+[data-theme="alto-contraste"] #home .bg-\[\#0C3C5C\/22\] {
+  background-color: rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Inputs e formulários */
+[data-theme="alto-contraste"] input,
+[data-theme="alto-contraste"] textarea,
+[data-theme="alto-contraste"] select {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+}
+
+/* Estilos específicos para o painel de acessibilidade em alto contraste */
+[data-theme="alto-contraste"] [role="dialog"] {
+  background-color: #000000 !important;
+  border-color: #ffff00 !important;
+  box-shadow: 0 0 0 3px #ffff00 !important;
+}
+
+[data-theme="alto-contraste"] [role="dialog"] h3,
+[data-theme="alto-contraste"] [role="dialog"] p,
+[data-theme="alto-contraste"] [role="dialog"] div {
+  color: #ffffff !important;
+}
+
+[data-theme="alto-contraste"] [role="dialog"] [role="button"] {
+  border-color: #ffffff !important;
+  background-color: transparent !important;
+}
+
+[data-theme="alto-contraste"] [role="dialog"] [role="button"][aria-pressed="true"] {
+  background-color: #1a1a1a !important;
+  border-color: #ffff00 !important;
+}
+
+[data-theme="alto-contraste"] [role="dialog"] svg {
+  color: #ffffff !important;
+}
+
+/* Mini cards Diferenciais - texto preto no Alto Contraste */
+[data-theme="alto-contraste"] #quem-somos .bg-\[\#F3F6F8\] p {
+  color: #000000 !important;
+}
+
+/* Correção 4: Títulos Missão, Visão e Valores - <strong> no alto contraste */
+[data-theme="alto-contraste"] #quem-somos strong {
+  color: #FFFFFF !important;
+}
+
+/* Footer no modo Alto Contraste - Preto e Branco Puro */
+[data-theme="alto-contraste"] footer {
+  background-color: #000000 !important;
+  border-top-color: #ffffff !important;
+}
+
+[data-theme="alto-contraste"] footer h4,
+[data-theme="alto-contraste"] footer p,
+[data-theme="alto-contraste"] footer span,
+[data-theme="alto-contraste"] footer a,
+[data-theme="alto-contraste"] footer li {
+  color: #ffffff !important;
+}
+
+[data-theme="alto-contraste"] footer svg {
+  color: #ffffff !important;
+}
+
+[data-theme="alto-contraste"] footer .text-white\/80,
+[data-theme="alto-contraste"] footer .text-white\/90,
+[data-theme="alto-contraste"] footer .text-white\/60 {
+  color: #ffffff !important;
+}
+
+[data-theme="alto-contraste"] footer .border-white\/10 {
+  border-color: #ffffff !important;
+}
+
+[data-theme="alto-contraste"] footer .bg-white\/10 {
+  background-color: transparent !important;
+  border: 2px solid #ffffff !important;
+}
+
+[data-theme="alto-contraste"] footer .hover\:bg-\[\#6ECF5A\]:hover {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+[data-theme="alto-contraste"] footer .hover\:text-\[\#6ECF5A\]:hover {
+  color: #ffffff !important;
+}
+
+[data-theme="alto-contraste"] footer a:hover {
+  color: #ffffff !important;
+}
+
+/* MODO ESCURO - Ativado via [data-theme="dark"] */
+[data-theme="dark"] {
+  --background: #0f172a;
+  --foreground: #f1f5f9;
+  --card: #1e293b;
+  --card-foreground: #f1f5f9;
+  --popover: #1e293b;
+  --popover-foreground: #f1f5f9;
+  --primary: #2E8BC0;
+  --primary-foreground: #ffffff;
+  --secondary: #334155;
+  --secondary-foreground: #f1f5f9;
+  --muted: #334155;
+  --muted-foreground: #94a3b8;
+  --accent: #475569;
+  --accent-foreground: #f1f5f9;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #334155;
+  --input: #1e293b;
+  --input-background: #1e293b;
+  --switch-background: #475569;
+  --ring: #2E8BC0;
+}
+
+/* Background e texto para dark mode */
+[data-theme="dark"] body {
+  background-color: #0f172a;
+  color: #f1f5f9;
+}
+
+/* Cards e seções em dark mode */
+[data-theme="dark"] section {
+  background-color: #0f172a;
+}
+
+[data-theme="dark"] .bg-white {
+  background-color: #1e293b !important;
+}
+
+[data-theme="dark"] .bg-gray-50 {
+  background-color: #1e293b !important;
+}
+
+[data-theme="dark"] .bg-gray-100 {
+  background-color: #334155 !important;
+}
+
+[data-theme="dark"] .bg-gray-200 {
+  background-color: #475569 !important;
+}
+
+/* Textos em dark mode */
+[data-theme="dark"] .text-gray-900,
+[data-theme="dark"] .text-[#0C3C5C] {
+  color: #f1f5f9 !important;
+}
+
+[data-theme="dark"] .text-gray-600,
+[data-theme="dark"] .text-gray-700 {
+  color: #cbd5e1 !important;
+}
+
+[data-theme="dark"] .text-gray-500 {
+  color: #94a3b8 !important;
+}
+
+[data-theme="dark"] .text-gray-400 {
+  color: #64748b !important;
+}
+
+[data-theme="dark"] .text-white {
+  color: #ffffff !important;
+}
+
+/* Garantir visibilidade de todos os títulos e textos em dark mode */
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4,
+[data-theme="dark"] h5,
+[data-theme="dark"] h6 {
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] p,
+[data-theme="dark"] span,
+[data-theme="dark"] label,
+[data-theme="dark"] li {
+  color: #f1f5f9 !important;
+}
+
+/* Excluir footer das regras globais de dark mode - mantém cores do modo Normal */
+[data-theme="dark"] footer h1,
+[data-theme="dark"] footer h2,
+[data-theme="dark"] footer h3,
+[data-theme="dark"] footer h4,
+[data-theme="dark"] footer h5,
+[data-theme="dark"] footer h6,
+[data-theme="dark"] footer p,
+[data-theme="dark"] footer span,
+[data-theme="dark"] footer label,
+[data-theme="dark"] footer li,
+[data-theme="dark"] footer a,
+[data-theme="dark"] footer svg {
+  color: unset !important;
+}
+
+[data-theme="dark"] footer {
+  background-color: unset !important;
+  border-top-color: unset !important;
+}
+
+[data-theme="dark"] footer .bg-\[\#0C3C5C\],
+[data-theme="dark"] footer.bg-\[\#0C3C5C\] {
+  background-color: #0C3C5C !important;
+}
+
+[data-theme="dark"] footer .text-white,
+[data-theme="dark"] footer .text-white\/80,
+[data-theme="dark"] footer .text-white\/90,
+[data-theme="dark"] footer .text-white\/60 {
+  color: inherit !important;
+}
+
+[data-theme="dark"] footer .text-\[\#6ECF5A\] {
+  color: #6ECF5A !important;
+}
+
+[data-theme="dark"] footer .hover\:text-\[\#6ECF5A\]:hover {
+  color: #6ECF5A !important;
+}
+
+/* Textos do toggle de acessibilidade no modo Dark */
+/* Estado padrão: branco */
+[data-theme="dark"] [role="dialog"] p.text-gray-900,
+[data-theme="dark"] [role="dialog"] p.text-gray-500 {
+  color: #FFFFFF !important;
+}
+
+/* Hover: azul escuro padrão */
+[data-theme="dark"] [role="dialog"] [role="button"]:hover p.text-gray-900,
+[data-theme="dark"] [role="dialog"] [role="button"]:hover p.text-gray-500 {
+  color: #0C3C5C !important;
+}
+
+/* Correção 1: Textos do modal "Modo Escuro" ficarem brancos no dark mode */
+[data-theme="dark"] [role="dialog"] [role="button"][aria-pressed="true"] p.text-gray-900,
+[data-theme="dark"] [role="dialog"] [role="button"][aria-pressed="true"] p.text-gray-500 {
+  color: #FFFFFF !important;
+}
+
+/* Correção 2: Ícones na cor verde #6ECF5A no modo dark (geral) */
+[data-theme="dark"] svg {
+  color: #6ECF5A;
+}
+
+/* Exceções: ícones que devem manter cores específicas */
+[data-theme="dark"] nav svg,
+[data-theme="dark"] [role="dialog"] svg {
+  color: inherit;
+}
+
+/* Correção 3: Navbar - Hover no modo dark deve ser azul claro #2E8BC0 */
+[data-theme="dark"] nav a:hover,
+[data-theme="dark"] nav button:hover {
+  color: #2E8BC0 !important;
+}
+
+/* Correção 4: Títulos Missão, Visão e Valores - <strong> no modo dark */
+[data-theme="dark"] #quem-somos strong {
+  color: #2E8BC0 !important;
+}
+
+/* Correção 5: Logo da navbar com sombreado branco no modo dark */
+[data-theme="dark"] nav img[alt*="Time Clean"] {
+  filter: brightness(1.3) contrast(1.15) drop-shadow(0 0 12px rgba(255, 255, 255, 0.4));
+}
+
+/* Bordas em dark mode */
+[data-theme="dark"] .border-gray-200,
+[data-theme="dark"] .border-gray-300 {
+  border-color: #334155 !important;
+}
+
+/* Botões primários Time Clean em dark mode - mantém identidade da marca */
+[data-theme="dark"] .bg-\[\\#0C3C5C\] {
+  background-color: #2E8BC0 !important;
+}
+
+[data-theme="dark"] .hover\:bg-\[\\#2E8BC0\]:hover {
+  background-color: #0C3C5C !important;
+}
+
+/* Botões verdes (CTA) - mantém cor verde da marca */
+[data-theme="dark"] .bg-\\\[\\\\#6ECF5A\\\] {
+  background-color: #6ECF5A !important;
+}
+
+[data-theme="dark"] .hover\\\:bg-\\\[\\\\#5ab848\\\]:hover {
+  background-color: #5ab848 !important;
+}
+
+/* Correção específica para o botão "Conheça nossos Serviços" no dark mode */
+/* Botão outline branco que fica branco no hover - corrigir texto para preto */
+[data-theme="dark"] a.hover\\\:bg-white:hover,
+[data-theme="dark"] button.hover\\\:bg-white:hover {
+  color: #000000 !important;
+}
+
+/* Garantir que o texto fique preto quando o fundo for branco no hover */
+[data-theme="dark"] .hover\\\:text-\\\[\\\\#0C3C5C\\\]:hover {
+  color: #000000 !important;
+}
+
+/* Overlay de hero em dark mode - mais suave */
+[data-theme="dark"] .bg-\[\\#0C3C5C\\/40\] {
+  background-color: rgba(12, 60, 92, 0.6) !important;
+}
+
+/* Inputs e formulários em dark mode */
+[data-theme="dark"] input,
+[data-theme="dark"] textarea,
+[data-theme="dark"] select {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f1f5f9 !important;
+}
+
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder {
+  color: #64748b !important;
+}
+
+[data-theme="dark"] input:focus,
+[data-theme="dark"] textarea:focus,
+[data-theme="dark"] select:focus {
+  border-color: #2E8BC0 !important;
+  ring-color: #2E8BC0 !important;
+}
+
+/* Imagens em dark mode - leve redução de brilho */
+[data-theme="dark"] img {
+  filter: brightness(0.9);
+}
+
+/* Logo da hero em dark mode - mesma configuração do modo normal */
+[data-theme="dark"] #home img[alt*="Time Clean"] {
+  opacity: 1 !important;
+  filter: drop-shadow(0 4px 12px rgba(12, 60, 92, 0.6)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4)) !important;
+}
+
+/* Background da hero em dark mode - mais desfocado */
+[data-theme="dark"] #home .blur-\[8px\] {
+  filter: blur(8px) brightness(0.9);
+}
+
+/* Overlay da hero em dark mode */
+[data-theme="dark"] #home .bg-\[\#0C3C5C\/22\] {
+  background-color: rgba(12, 60, 92, 0.3) !important;
+}
+
+/* Painel de acessibilidade em dark mode */
+[data-theme="dark"] [role="dialog"] {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+/* Navbar em dark mode - garantir visibilidade */
+[data-theme="dark"] nav {
+  background-color: rgba(15, 23, 42, 0.95) !important;
+  border-bottom: 1px solid #334155;
+}
+
+[data-theme="dark"] nav a,
+[data-theme="dark"] nav button {
+  color: #f1f5f9 !important;
+}
+
+/* ============================================
+   CORREÇÕES ESPECÍFICAS DARK MODE
+   ============================================ */
+
+/* 1. Nomes dos clientes (placeholders) - texto branco no dark mode */
+[data-theme="dark"] #clientes .text-gray-400 {
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] #clientes .group-hover\:text-\[\#2E8BC0\]:hover {
+  color: #FFFFFF !important;
+}
+
+/* 2. Mini cards Quem Somos - Diferenciais */
+/* Textos dos cards em azul marinho */
+[data-theme="dark"] #quem-somos .bg-\[\#F3F6F8\] p.text-\[\#0C3C5C\] {
+  color: #0C3C5C !important;
+}
+
+/* Ícones dos mini cards em azul claro */
+[data-theme="dark"] #quem-somos .bg-\[\#F3F6F8\] svg.text-\[\#2E8BC0\] {
+  color: #2E8BC0 !important;
+}
+
+/* 3. Botão "Conheça nossos Serviços" - texto azul marinho no hover */
+[data-theme="dark"] a.hover\:text-\[\#0C3C5C\]:hover {
+  color: #0C3C5C !important;
+}
+
+/* Depoimentos - Sombras verdes visíveis no dark mode */
+[data-theme="dark"] #depoimentos .shadow-md {
+  box-shadow: 0 4px 6px -1px rgba(110, 207, 90, 0.3), 0 2px 4px -1px rgba(110, 207, 90, 0.2) !important;
+}
+
+[data-theme="dark"] #depoimentos .hover\:shadow-xl:hover {
+  box-shadow: 0 20px 25px -5px rgba(110, 207, 90, 0.4), 0 10px 10px -5px rgba(110, 207, 90, 0.3) !important;
+}
+
+/* ============================================
+   CORREÇÕES DROPDOWNS NAVBAR - DARK MODE
+   ============================================ */
+
+/* Correção Problema 1: Hover nos dropdowns da Navbar - texto azul escuro no dark mode */
+[data-theme="dark"] nav .hover\:text-\[\#2E8BC0\]:hover {
+  color: #0C3C5C !important;
+}
+
+/* Correção Problema 2: Background hover nos itens de dropdown (incluindo Depoimentos) */
+[data-theme="dark"] nav .hover\:bg-\[\#F3F6F8\]:hover {
+  background-color: #F3F6F8 !important;
+}
+
+/* Animações para o painel */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s ease-out;
+}
+
+.animate-slideIn {
+  animation: slideIn 0.25s ease-out;
+}
+
+/* Ajuste para âncoras com navbar fixa */
+section[id] {
+  scroll-margin-top: 80px;
+}
